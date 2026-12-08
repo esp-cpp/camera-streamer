@@ -330,6 +330,7 @@ esp_err_t initialize_camera(void) {
       .fb_location = CAMERA_FB_IN_PSRAM,
       .grab_mode = CAMERA_GRAB_LATEST,
       .sccb_i2c_port = I2C_NUM_0,
+      .jpeg_buffer_size = 0, // use the driver's default size
   };
 #else
   static camera_config_t camera_config = {
@@ -361,7 +362,8 @@ esp_err_t initialize_camera(void) {
       .fb_count = 2,      // continuous mode when >1 in JPEG mode
       .fb_location = CAMERA_FB_IN_PSRAM,
       .grab_mode = CAMERA_GRAB_LATEST,
-      .sccb_i2c_port = I2C_NUM_0};
+      .sccb_i2c_port = I2C_NUM_0,
+      .jpeg_buffer_size = 0}; // use the driver's default size
 #endif
 
   auto err = esp_camera_init(&camera_config);

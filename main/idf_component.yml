@@ -2,22 +2,22 @@
 dependencies:
   ## Required IDF version
   idf:
-    version: '>=5.0'
+    version: '>=6.1'
   espressif/mdns: '>=1.8'
   espressif/esp32-camera: '>=2.0'
-  espp/rtsp: '>=1.0'
-  espp/wifi: '>=1.0'
-  espp/monitor: '>=1.0'
-  espp/socket: '>=1.0'
-  espp/nvs: '>=1.0'
-  espp/task: '>=1.0'
-  espp/cli: '>=1.0'
+  espp/rtsp: '>=1.5.1'
+  espp/wifi: '>=1.5.1'
+  espp/monitor: '>=1.5.1'
+  espp/socket: '>=1.5.1'
+  espp/nvs: '>=1.5.1'
+  espp/task: '>=1.5.1'
+  espp/cli: '>=1.5.1'
   ## Board support packages - only one is pulled in, based on the target chip
   espp/esp32-timer-cam:
-    version: '>=1.0'
+    version: '>=1.5.1'
     rules:
       - if: 'target in [esp32]'
   espp/xiao-esp32s3-sense:
-    version: '>=1.0'
+    version: '>=1.5.1'
     rules:
       - if: 'target in [esp32s3]'
