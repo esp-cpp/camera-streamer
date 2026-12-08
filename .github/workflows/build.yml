@@ -4,7 +4,7 @@ on: [pull_request]
 
 env:
   APP_NAME: 'Camera Streamer'
-  IDF_VERSION: 'v5.5.1'
+  IDF_VERSION: 'v6.1'
   IDF_COMPONENT_MANAGER: "1" # whether to enable the component manager or not
   FLASH_TOTAL_OVERRIDE: '2097152' # 2MB flash app partition for main app
 
@@ -36,6 +36,9 @@ jobs:
         path: '.'
 
     - name: Determine Size Delta (${{ matrix.board }})
+      # informational, not a gate: the base it compares against may not build
+      # with this workflow's ESP-IDF (e.g. right after an ESP-IDF upgrade)
+      continue-on-error: true
       uses: esp-cpp/esp-idf-size-delta@v1
       with:
         app_name: '${{ env.APP_NAME }} (${{ matrix.board }})'
