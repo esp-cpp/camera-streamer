@@ -42,6 +42,7 @@ jobs:
         esp_idf_version: ${{ env.IDF_VERSION }}
         target: ${{ matrix.target }}
         path: '.'
+        command: 'idf.py build && idf.py size --format json2 --output-file build/idf_size.json'
 
     - name: Upload Build Outputs (${{ matrix.board }})
       uses: actions/upload-artifact@v7
@@ -74,8 +75,9 @@ jobs:
       # informational, not a gate: the base it compares against may not build
       # with this workflow's ESP-IDF (e.g. right after an ESP-IDF upgrade)
       continue-on-error: true
-      # only run this if the release is published
-      if: ${{ github.event.release && github.event.action == 'published' }}
+      # on every push to main and every release: record this commit's sizes,
+      # which pull requests (and the next release) use as their base instead of
+      # building it; on a release, also add the size delta to the release notes
       uses: esp-cpp/esp-idf-size-delta@v1
       with:
         app_name: '${{ env.APP_NAME }} (${{ matrix.board }})'
@@ -85,6 +87,8 @@ jobs:
         idf_component_manager: ${{ env.IDF_COMPONENT_MANAGER }}
         flash_total_override: ${{ env.FLASH_TOTAL_OVERRIDE }}
         post_comment: 'false'
+        head_size_json: build/idf_size.json
+        record: true
 
   package:
     name: Package the binaries into executables for Windows, MacOS, and Linux (Ubuntu)
