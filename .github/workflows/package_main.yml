@@ -42,7 +42,9 @@ jobs:
         esp_idf_version: ${{ env.IDF_VERSION }}
         target: ${{ matrix.target }}
         path: '.'
-        command: 'idf.py build && idf.py size --format json2 --output-file build/idf_size.json'
+        # the second command records the esptool version this build used, so
+        # that the programmer below is packaged with the same one
+        command: 'idf.py build && python -m esptool version | tail -1 > build/esptool_version.txt && idf.py size --format json2 --output-file build/idf_size.json'
 
     - name: Upload Build Outputs (${{ matrix.board }})
       uses: actions/upload-artifact@v7
@@ -55,6 +57,7 @@ jobs:
           build/partition_table/partition-table.bin
           build/flasher_args.json
           build/flash_args
+          build/esptool_version.txt
 
     - name: Zip up build files for release using matrix board name + release tag name (${{ matrix.board }})
       if: ${{ github.event.release && github.event.action == 'published' }}
@@ -100,7 +103,7 @@ jobs:
         board: ['timer-cam', 'xiao-esp32s3-sense']
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: esp-cpp/esp-packaged-programmer-action@v1.0.5
+      - uses: esp-cpp/esp-packaged-programmer-action@v1
         with:
           zipfile-name: build-artifacts-${{ matrix.board }}
           programmer-name: 'camera-streamer_${{ matrix.board }}_programmer'
